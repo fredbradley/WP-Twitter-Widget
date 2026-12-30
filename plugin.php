@@ -58,14 +58,11 @@ class SwipeEmapTweet {
 			showUser:false,
 			lang:'en',
 			showImages:false,
-			enableLinks: true,
+			enableLinks: ".(filter_var($config->show_links, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false').",
 			customCallback: ".$config->js_function."
 		};";
 		
 		$output .= "\n\n";
-		if ($config->show_links === false) {
-			$output .= $javascript_config_name.".enableLinks=false;";
-		}
 		if ($config->show_user) {
 			$output .= "\n\n";
 			$output .= $javascript_config_name.".showUser=true;";

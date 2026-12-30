@@ -62,7 +62,7 @@ class FB_Twitter_Widget extends WP_Widget {
 
 		foreach ($this->fields() as $field):
 			$field = (object)$field;
-			$esc_value = ! empty( $instance[$field->id] ) ? $instance[$field->id] : __( $field->value, 'text_domain' );
+			$esc_value = isset( $instance[$field->id] ) && '' !== $instance[$field->id] ? $instance[$field->id] : __( $field->value, 'text_domain' );
 			if ($field->type == "bool"):
 			?>
 			<p>
@@ -111,7 +111,7 @@ class FB_Twitter_Widget extends WP_Widget {
 		foreach ($this->fields() as $field):
 			$field = (object)$field;
 			if ($field->type === "bool"):
-				(bool)$instance[$field->id] = ( ! empty( $new_instance[$field->id] ) ) ? strip_tags( $new_instance[$field->id] ) : '';
+				$instance[$field->id] = isset( $new_instance[$field->id] ) ? strip_tags( $new_instance[$field->id] ) : '';
 			else:
 				$instance[$field->id] = ( ! empty( $new_instance[$field->id] ) ) ? strip_tags( $new_instance[$field->id] ) : '';
 			endif;

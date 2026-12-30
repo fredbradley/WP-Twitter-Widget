@@ -36,6 +36,7 @@ Use the short-code to place your Twitter widget anywhere on your site.
 | --- | --- | --- | --- | --- |
 | timeline_id | Yes | `null` | Find out how to find your Twitter Timeline ID |
 | num_tweets | No | `1` | How many latest Tweets do you want to pull in from your timeline? |
+| show_links | No | `1` | Use `show_links="0"` to display links in tweet text as plain text. |
 | div_id | No. (Unless multiple occurrences on the same page) | `emaptweet` | The ID of the div where the Javascript will place the twitter timeline |
 | js_function | No. (Unless multiple occurrences on the same page) | `showTweet` | We have to name the function that does the hard work. If you are pulling in more than one timeline you will have more than one function, so therefore they need difference names! |
 
